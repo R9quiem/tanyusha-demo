@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru" data-theme="album">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (location.protocol !== "file:") {
+      const base = document.createElement("base");
+      base.href = "/tanyusha-demo/";
+      document.head.append(base);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fa">
+  <title>tanyusha said so</title>
+  <link rel="stylesheet" href="style.css?v=desserts">
+  <script src="app.js?v=desserts" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#/" data-route aria-label="tanyusha said so, на главную">
+        <span>tanyusha said so</span>
+      </a>
+      <nav class="folder-nav" aria-label="Разделы">
+        <a class="folder-link" id="folders-link" href="#/folders" data-route="/folders">Папки</a>
+      </nav>
+      <div class="topbar-actions">
+        <details class="design-switch">
+          <summary><span>Тема</span> <span class="chevron" aria-hidden="true"></span></summary>
+          <div class="theme-options" role="group" aria-label="Выбор темы">
+            <button type="button" data-theme-choice="album"><span class="swatch swatch-album"></span><span>Клубничная</span><span class="theme-check" aria-hidden="true">✓</span></button>
+            <button type="button" data-theme-choice="moon"><span class="swatch swatch-moon"></span><span>Лунная ведьма</span><span class="theme-check" aria-hidden="true">✓</span></button>
+          </div>
+        </details>
+        <button class="role-button" type="button" id="role-button" aria-pressed="false"><span id="role-label">Режим Тани</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav id="breadcrumbs" class="breadcrumbs" aria-label="Путь" hidden></nav>
+    <h1 id="route-title" class="route-title" tabindex="-1" hidden></h1>
+    <section id="home-hero" class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <h1 id="main-title">tanyusha<br><em>said so</em></h1>
+        <a class="primary-button hero-link" href="#collection">Смотреть оценки <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/pig-collage.png" alt="" width="1536" height="1024" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="boards" class="boards" aria-labelledby="boards-title">
+      <div class="collection-heading">
+        <h2 id="boards-title">Папки</h2>
+        <button type="button" class="secondary-button" id="new-board" hidden>＋ Новая папка</button>
+      </div>
+      <div id="board-list" class="board-list"></div>
+      <button type="button" class="secondary-button" id="more-boards" hidden>Показать ещё</button>
+    </section>
+
+    <section id="collection" class="collection" aria-labelledby="collection-title">
+      <div class="collection-heading">
+        <div class="section-title">
+          <h2 id="collection-title" tabindex="-1">Все оценки</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <button type="button" id="add-entry" class="primary-button" hidden><span aria-hidden="true">＋</span> Новый отзыв</button>
+      </div>
+      <div class="collection-controls">
+        <label class="collection-search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" id="collection-search" placeholder="Поиск по названию или тегу" aria-label="Поиск по названию или тегу" autocomplete="off">
+        </label>
+        <div class="view-controls">
+          <div class="sort-control">
+            <span class="sort-icon" aria-hidden="true">⇅</span>
+            <select id="sort-order" aria-label="Сортировка оценок">
+              <option value="high">Сначала высокие</option>
+              <option value="low">Сначала низкие</option>
+              <option value="new">Сначала новые</option>
+            </select>
+            <span class="chevron" aria-hidden="true"></span>
+          </div>
+          <button type="button" class="view-button" id="tier-view" aria-pressed="false"><span aria-hidden="true">▤</span> Тиры</button>
+        </div>
+      </div>
+      <div id="entries"></div>
+    </section>
+  </main>
+  <dialog id="entry-dialog" class="dialog details-dialog" aria-labelledby="entry-title">
+    <form method="dialog" class="close-form"><button type="submit" class="close-button" aria-label="Закрыть">×</button></form>
+    <div id="entry-detail"></div>
+  </dialog>
+
+  <dialog id="editor-dialog" class="dialog editor-dialog" aria-labelledby="editor-title">
+    <form method="dialog" class="close-form"><button type="submit" class="close-button" aria-label="Закрыть">×</button></form>
+    <div class="editor-heading">
+      <p class="eyebrow">cute queen goddes witch</p>
+      <h2 id="editor-title">Новый отзыв</h2>
+    </div>
+    <form id="editor">
+      <div class="editor-grid">
+        <div class="editor-media">
+          <div id="photo-preview"></div>
+          <label class="upload-label" for="upload-photo">↑ Загрузить фото</label>
+          <input type="file" id="upload-photo" class="visually-hidden" accept="image/*">
+          <fieldset class="frame-picker">
+            <legend>Рамка</legend>
+            <div id="frame-choices"></div>
+          </fieldset>
+        </div>
+        <div class="editor-fields">
+          <label for="entry-name">Что оцениваем?</label>
+          <input id="entry-name" name="title" placeholder="Например, клубничный лимонад" maxlength="100" required>
+          <label for="entry-description">Описание</label>
+          <textarea id="entry-description" name="description" rows="3" maxlength="2000"></textarea>
+          <fieldset class="date-field">
+            <legend>Дата публикации</legend>
+            <details id="date-picker" class="date-picker">
+              <summary><span class="calendar-icon" aria-hidden="true"></span><span id="date-summary"></span><span class="chevron" aria-hidden="true"></span></summary>
+              <div class="date-panel">
+                <div class="calendar-nav">
+                  <button type="button" id="previous-month" aria-label="Предыдущий месяц">‹</button>
+                  <strong id="calendar-month" aria-live="polite"></strong>
+                  <button type="button" id="next-month" aria-label="Следующий месяц">›</button>
+                </div>
+                <div class="calendar-week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+                <div id="calendar-days" class="calendar-days"></div>
+                <div class="calendar-footer">
+                  <button type="button" id="calendar-today" class="text-button">Сегодня</button>
+                  <label>Время <input type="time" id="entry-time"></label>
+                  <button type="button" class="secondary-button" id="calendar-done">Готово</button>
+                </div>
+              </div>
+            </details>
+          </fieldset>
+          <div class="score-control">
+            <label for="entry-score">Оценка Тани</label>
+            <input id="entry-score" name="score" type="text" maxlength="80" required aria-describedby="score-hint">
+            <input id="entry-range" type="range" min="-10" max="10" step="any" value="8" aria-label="Оценка Тани по шкале от минус десяти до десяти">
+            <div class="range-scale" aria-hidden="true"><span>−10</span><span>0</span><span>10</span></div>
+            <small id="score-hint">Можно ввести точно, например 9,999, π или √2.</small>
+          </div>
+          <fieldset class="tags-picker">
+            <legend>Теги</legend>
+            <div id="editor-tags" class="editor-tags"></div>
+            <details id="tag-picker" class="tag-picker">
+              <summary>Найти или создать тег</summary>
+              <label class="collection-search">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input type="search" id="tag-search" placeholder="Поиск по тегам" aria-label="Поиск по тегам" autocomplete="off" maxlength="30">
+              </label>
+              <div id="tag-results" class="tag-results"></div>
+              <button type="button" class="secondary-button" id="more-tags" hidden>Показать ещё</button>
+              <div class="quick-create" id="tag-create" hidden>
+                <button type="button" class="secondary-button" id="create-tag"></button>
+              </div>
+              <p class="error" id="taxonomy-error" role="status"></p>
+            </details>
+          </fieldset>
+          <fieldset class="tags-picker">
+            <legend>Папки и доски</legend>
+            <div id="editor-boards"></div>
+            <button type="button" id="choose-boards" class="secondary-button">Выбрать папку или доску</button>
+          </fieldset>
+        </div>
+      </div>
+      <div class="editor-actions">
+        <button type="button" id="delete-entry" class="text-button delete-button" hidden>Удалить отзыв</button>
+        <p id="editor-error" class="error" role="alert"></p>
+        <button type="submit" class="primary-button" id="save-entry">Сохранить отзыв</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="board-dialog" class="dialog placement-dialog" aria-labelledby="board-title">
+    <form method="dialog" class="close-form"><button type="submit" class="close-button" aria-label="Закрыть">×</button></form>
+    <button type="button" class="text-button picker-back" id="back-to-folders" hidden>‹ Все папки</button>
+    <h2 id="board-title">Выбрать папку</h2>
+    <label class="collection-search placement-search">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input type="search" id="board-search" placeholder="Поиск по папкам" aria-label="Поиск по папкам или доскам" maxlength="30">
+    </label>
+    <div id="board-results" class="board-list picker-boards"></div>
+    <button type="button" class="secondary-button" id="more-board-results" hidden>Показать ещё</button>
+    <div class="quick-create" id="group-create" hidden>
+      <button type="button" class="secondary-button" id="create-board"></button>
+    </div>
+    <p class="error" id="board-error" role="status"></p>
+    <div class="placement-actions" id="placement-actions" hidden>
+      <button type="button" class="secondary-button" id="select-folder" hidden>Добавить в эту папку</button>
+      <span id="placement-count" aria-live="polite"></span>
+      <button type="button" class="primary-button" id="continue-editor">К отзыву →</button>
+    </div>
+  </dialog>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
