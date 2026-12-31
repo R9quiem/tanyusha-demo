@@ -33,8 +33,6 @@
   color-scheme: light;
   --paper: #fff7f6;
   --surface: #fffdfb;
-  --hero: #f7cbd7;
-  --hero-shade: #fce8e7;
   --ink: #381e27;
   --muted: #76535e;
   --accent: #a52e56;
@@ -94,9 +92,14 @@ h1, h2, h3, p { margin: 0; }
 .role-button:hover, .role-button[aria-pressed="true"] { border-color: var(--accent); color: var(--strong); }
 
 .hero {
+  --cover-paper: #faeae4;
+  --cover-edge: #f2d5cb;
+  --cover-wash: #f5c2be;
+  --cover-shadow: #6d33312d;
+  --cover-ink: #991e47;
   position: relative;
   isolation: isolate;
-  min-height: 330px;
+  min-height: 370px;
   margin-top: 24px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -105,17 +108,30 @@ h1, h2, h3, p { margin: 0; }
   border-radius: 24px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 29% 56%, var(--hero-shade) 5%, transparent 58%),
-    radial-gradient(circle, #ac397820 1px, transparent 1.4px) 1px 3px / 17px 17px,
-    linear-gradient(117deg, var(--hero-shade) 5%, var(--hero) 86%);
+    radial-gradient(ellipse at 72% 45%, var(--cover-wash), transparent 67%),
+    linear-gradient(117deg, var(--cover-paper) 27%, var(--cover-edge));
+}
+.hero[data-cover="lunar"] {
+  --cover-paper: #f8edf7;
+  --cover-edge: #dbc5df;
+  --cover-wash: #e8ccdc;
+  --cover-shadow: #5a2c5139;
+  --cover-ink: #843e69;
+}
+.hero[data-cover="acrylic"] {
+  --cover-paper: #fff0fb;
+  --cover-edge: #edbeee;
+  --cover-wash: #ffc9e6;
+  --cover-shadow: #7d397047;
+  --cover-ink: #a52164;
 }
 .hero-copy { position: relative; z-index: 1; padding: 28px 0 30px 47px; }
 .eyebrow { color: var(--strong); font-size: 12px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
 .eyebrow > span { margin-right: 5px; font-size: 1.15em; }
 .hero h1 { font: normal clamp(60px, 7.5vw, 108px)/.75 var(--serif); letter-spacing: -.046em; }
-.hero h1 em { color: var(--accent); font-weight: normal; }
-.hero-art { position: absolute; z-index: -1; width: min(52%, 550px); height: 96%; right: 2.5%; top: 2%; display: grid; place-items: center; }
-.hero-art img { width: 100%; height: 100%; min-height: 0; object-fit: contain; filter: drop-shadow(0 10px 12px #70214634); }
+.hero h1 em { color: var(--cover-ink); font-weight: normal; }
+.hero-art { position: absolute; z-index: -1; width: min(54%, 610px); height: calc(100% - 30px); right: 3%; top: 15px; }
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 11px 15px var(--cover-shadow)); }
 .primary-button, .secondary-button, .view-button, .sort-control, .upload-label {
   display: inline-flex;
   align-items: center;
@@ -135,6 +151,11 @@ h1, h2, h3, p { margin: 0; }
 .secondary-button:hover, .view-button:hover, .upload-label:hover, .view-button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
 .hero-link { margin-top: 30px; min-height: 43px; padding-inline: 16px; }
 .hero-link > span { font-size: 17px; line-height: 1; padding-left: 4px; }
+.cover-picker { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 7px 10px; margin-top: 9px; color: var(--muted); font-size: 12px; font-weight: 750; }
+.cover-options { display: flex; max-width: 100%; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cover-options button { min-height: 33px; padding: 4px 11px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; white-space: nowrap; }
+.cover-options button:hover, .cover-options button[aria-pressed="true"] { color: var(--strong); background: var(--soft); }
+.cover-options button[aria-pressed="true"] { border-color: var(--line); }
 
 .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 23px; color: var(--muted); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
 .breadcrumbs a, .breadcrumbs [aria-current] { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
@@ -451,8 +472,6 @@ input:focus-visible + .frame-choice { outline: 2px dashed var(--accent); outline
   color-scheme: dark;
   --paper: #201522;
   --surface: #2e1e32;
-  --hero: #49283e;
-  --hero-shade: #31213c;
   --ink: #fff1fb;
   --muted: #dfb9cf;
   --accent: #f0acd3;
@@ -466,17 +485,26 @@ input:focus-visible + .frame-choice { outline: 2px dashed var(--accent); outline
   --shadow: 0 12px 28px #100a1649;
 }
 [data-theme="moon"] .hero {
-  background:
-    radial-gradient(circle at 54% 17%, #ffe1fa 0 1px, #f3b3e476 2px, transparent 5px),
-    radial-gradient(circle at 11% 74%, #ffe1fa 0 1px, #f3b3e476 2px, transparent 4px),
-    radial-gradient(circle at 47% 79%, #ffe1fa 0 1px, #f3b3e476 2px, transparent 5px),
-    radial-gradient(circle at 93% 15%, #ffe1fa 0 1px, #f3b3e476 2px, transparent 4px),
-    radial-gradient(ellipse at 75% 64%, #764463 0%, transparent 66%),
-    radial-gradient(circle, #f8d3e62c .7px, transparent 1.2px) 4px 5px / 31px 31px,
-    linear-gradient(110deg, #21152b, var(--hero));
+  --cover-paper: #302024;
+  --cover-edge: #583639;
+  --cover-wash: #694249;
+  --cover-ink: #f9b9be;
+  --cover-shadow: #1a0715a1;
 }
-[data-theme="moon"] .hero-art img { filter: saturate(.85) drop-shadow(0 12px 20px #1a0715a1); }
-[data-theme="moon"] .hero h1 em { color: #f9b9dd; }
+[data-theme="moon"] .hero[data-cover="lunar"] {
+  --cover-paper: #251523;
+  --cover-edge: #432238;
+  --cover-wash: #61314c;
+  --cover-ink: #f6acce;
+  --cover-shadow: #140812bf;
+}
+[data-theme="moon"] .hero[data-cover="acrylic"] {
+  --cover-paper: #24172f;
+  --cover-edge: #502344;
+  --cover-wash: #65315f;
+  --cover-ink: #f7b0df;
+  --cover-shadow: #3c123dbe;
+}
 [data-theme="moon"] .tag-label:nth-child(even) { background: #513354; }
 
 @media (max-width: 1060px) {
@@ -502,8 +530,9 @@ input:focus-visible + .frame-choice { outline: 2px dashed var(--accent); outline
   .hero-copy { padding: 23px 15px 0; text-align: center; }
   .hero h1 { font-size: clamp(52px, 14vw, 77px); }
   .hero-link { margin-top: 19px; }
-  .hero-art { position: relative; width: min(96%, 380px); height: auto; inset: auto; margin: -2px auto 5px; }
+  .hero-art { position: relative; width: min(96%, 380px); height: auto; inset: auto; margin: 10px auto 9px; }
   .hero-art img { height: auto; }
+  .cover-picker { justify-content: center; }
   .collection { margin-top: 24px; }
   .boards h2, .section-title h2 { font-size: 38px; }
   .board-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }

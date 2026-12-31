@@ -12,8 +12,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff7fa">
   <title>tanyusha said so</title>
-  <link rel="stylesheet" href="style.css?v=desserts">
-  <script src="app.js?v=desserts" defer></script>
+  <link rel="stylesheet" href="style.css?v=covers">
+  <script src="app.js?v=covers" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -40,15 +40,23 @@
   <main class="shell">
     <nav id="breadcrumbs" class="breadcrumbs" aria-label="Путь" hidden></nav>
     <h1 id="route-title" class="route-title" tabindex="-1" hidden></h1>
-    <section id="home-hero" class="hero" aria-labelledby="main-title">
+    <section id="home-hero" class="hero" data-cover="cafe" aria-labelledby="main-title">
       <div class="hero-copy">
         <h1 id="main-title">tanyusha<br><em>said so</em></h1>
         <a class="primary-button hero-link" href="#collection">Смотреть оценки <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <img src="assets/pig-collage.png" alt="" width="1536" height="1024" fetchpriority="high">
+        <img id="hero-image" src="assets/hero-cafe.png" alt="" width="1536" height="1024" fetchpriority="high">
       </div>
     </section>
+    <div id="cover-picker" class="cover-picker">
+      <span id="cover-label">Обложка</span>
+      <div class="cover-options" role="group" aria-labelledby="cover-label">
+        <button type="button" data-cover-choice="lunar" aria-pressed="false">Лунная</button>
+        <button type="button" data-cover-choice="cafe" aria-pressed="true">Ретро-кафе</button>
+        <button type="button" data-cover-choice="acrylic" aria-pressed="false">Хром</button>
+      </div>
+    </div>
 
     <section id="boards" class="boards" aria-labelledby="boards-title">
       <div class="collection-heading">

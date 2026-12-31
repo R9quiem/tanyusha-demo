@@ -69,6 +69,12 @@ const collectionSearch = $("#collection-search");
 const photoField = $("#upload-photo");
 const sortOrder = $("#sort-order");
 const themes = ["album", "moon"];
+const covers = {
+  lunar: "assets/hero-lunar.png",
+  cafe: "assets/hero-cafe.png",
+  acrylic: "assets/hero-acrylic.png"
+};
+const coverButtons = document.querySelectorAll("[data-cover-choice]");
 const bands = [
   { label: "S", contains: (value) => value >= 9, range: "9…10" },
   { label: "A", contains: (value) => value >= 7 && value < 9, range: "7…<9" },
@@ -226,6 +232,14 @@ function setTheme(theme) {
     choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === theme));
   });
   writeLocal("theme", theme);
+}
+
+function setCover(cover) {
+  $("#home-hero").dataset.cover = cover;
+  const image = $("#hero-image");
+  if (image.getAttribute("src") !== covers[cover]) image.src = covers[cover];
+  for (const button of coverButtons) button.setAttribute("aria-pressed", String(button.dataset.coverChoice === cover));
+  writeLocal("cover", cover);
 }
 
 function renderPhoto(entry) {
@@ -445,6 +459,7 @@ function renderRoute({ fromNavigation = false, focus = false } = {}) {
   if (folders || currentFolder) foldersLink.setAttribute("aria-current", folders ? "page" : "location");
   else foldersLink.removeAttribute("aria-current");
   $("#home-hero").hidden = !home;
+  $("#cover-picker").hidden = !home;
   $("#boards").hidden = home || !exists || Boolean(currentBoard);
   $("#boards").setAttribute("aria-labelledby", folders ? "route-title" : "boards-title");
   $("#boards-title").hidden = folders;
@@ -929,6 +944,11 @@ async function loadPhoto(file) {
 
 const storedTheme = readLocal("theme", "album");
 setTheme(themes.includes(storedTheme) ? storedTheme : "album");
+const storedCover = readLocal("cover", "cafe");
+setCover(Object.hasOwn(covers, storedCover) ? storedCover : "cafe");
+for (const button of coverButtons) {
+  button.addEventListener("click", () => setCover(button.dataset.coverChoice));
+}
 document.querySelectorAll("[data-theme-choice]").forEach((choice) => {
   choice.addEventListener("click", () => {
     setTheme(choice.dataset.themeChoice);
